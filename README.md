@@ -17,7 +17,7 @@ npm run preview  # serve the built site
 
 ## Link previews (Open Graph)
 
-Every page carries Open Graph and Twitter card tags, so links shared on LinkedIn and elsewhere show a title, a description and a picture. Titles and descriptions come from each page (for a post: its title and summary). The picture is `public/og-collage.jpg`, built from the collage by `node scripts/make-og-image.mjs`. Every page has an author tag, and the home page also carries schema.org `ProfilePage` data (author, the launch date in `src/data/site.ts`, and the build date as last modified). The tags with absolute URLs are only written when the deploy workflow's `SITE` variable is set, so local builds omit them. LinkedIn caches previews; to refresh one, paste the link into the free [Post Inspector](https://www.linkedin.com/post-inspector/).
+Every page carries Open Graph and Twitter card tags, so links shared on LinkedIn and elsewhere show a title, a description and a picture. Titles and descriptions come from each page (for a post: its title and summary). A blog post gets its own picture at `/og/<post>.jpg`: a title card drawn at build time, or your own picture if the post sets `image` (see `src/assets/blog/README.md`). Every other page uses `public/og-collage.jpg`, built from the collage by `node scripts/make-og-image.mjs`. Every page has an author tag, and the home page also carries schema.org `ProfilePage` data (author, the launch date in `src/data/site.ts`, and the build date as last modified). The tags with absolute URLs are only written when the deploy workflow's `SITE` variable is set, so local builds omit them. LinkedIn caches previews; to refresh one, paste the link into the free [Post Inspector](https://www.linkedin.com/post-inspector/).
 
 ## Visit statistics
 
@@ -35,6 +35,7 @@ The site can count visitors, their countries and how long they stay, using [Umam
 | Intro text, name, profile links | `src/data/site.ts` |
 | Biography timeline, education, languages | `src/data/timeline.ts` |
 | Blog posts (Markdown) | `src/content/blog/` |
+| Own link-preview pictures for posts | `src/assets/blog/` (see its README) |
 | Fun pictures on the home page | `src/assets/fun/` (see its README) |
 | Colours, spacing, radii, fonts | `src/styles/tokens.css` |
 | Pages | `src/pages/` |

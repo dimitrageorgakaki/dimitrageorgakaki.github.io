@@ -10,9 +10,11 @@ interface Props {
   publishedTime?: Date;
   modifiedTime?: Date;
   tags?: string[];
+  image?: string; // path of this page's own link-preview picture; the collage when not set
+  imageAlt?: string;
   profile?: boolean; // true on the home page: marks it as the author's profile page
 }
-const { title, description = site.description, type = 'website', publishedTime, modifiedTime, tags = [], profile = false } = Astro.props;
+const { title, description = site.description, type = 'website', publishedTime, modifiedTime, tags = [], profile = false, image: imagePath, imageAlt: ownAlt } = Astro.props;
 const pageTitle = title ? `${title} · ${site.title}` : site.title;
 if (description.length < 100) {
   // LinkedIn's Post Inspector warns about link preview descriptions under 100 characters.
@@ -23,8 +25,9 @@ if (description.length < 100) {
 // workflow sets, so these tags are only written when it is known (not on local builds).
 const origin = Astro.site;
 const pageUrl = origin ? new URL(Astro.url.pathname, origin).href : undefined;
-const image = origin ? new URL(url('/og-collage.jpg'), origin).href : undefined;
-const imageAlt = 'AI-made collage of five portraits of Dimitra Georgakaki';
+const image = origin ? new URL(url(imagePath ?? '/og-collage.jpg'), origin).href : undefined;
+const collage = origin ? new URL(url('/og-collage.jpg'), origin).href : undefined;
+const imageAlt = imagePath ? (ownAlt ?? title) : 'AI-made collage of five portraits of Dimitra Georgakaki';
 
 // The home page is not an article, so it has no post date of its own. Describe it as the author's
 // profile page instead (schema.org ProfilePage): who the author is, when the site was published
@@ -56,7 +59,7 @@ const jsonLd =
         datePublished: site.launched,
         dateModified: new Date().toISOString(),
         author: { '@type': 'Person', name: site.name, url: pageUrl, sameAs: site.profiles.map((p) => p.href) },
-        mainEntity: { '@type': 'Person', name: site.name, url: pageUrl, image, sameAs: site.profiles.map((p) => p.href) },
+        mainEntity: { '@type': 'Person', name: site.name, url: pageUrl, image: collage, sameAs: site.profiles.map((p) => p.href) },
       }
     : undefined;
 ---

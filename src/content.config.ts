@@ -11,6 +11,8 @@ const blog = defineCollection({
     summary: z.string(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    image: z.string().optional(), // own link-preview picture, a file in src/assets/blog/
+    imageAlt: z.string().optional(),
   }),
 });
 

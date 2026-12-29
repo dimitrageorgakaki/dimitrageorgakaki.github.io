@@ -4,6 +4,8 @@ date: 2026-01-01
 summary: "One sentence that says what the post is about."
 tags: ["career"]
 draft: true
+# image: "my-picture.jpg"   # optional: your own link-preview picture, saved in src/assets/blog/
+# imageAlt: "What the picture shows"
 ---
 
 Copy this file, remove the leading underscore from the name (for example `my-first-post.md`),
